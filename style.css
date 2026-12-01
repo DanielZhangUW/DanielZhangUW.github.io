@@ -163,3 +163,21 @@ code { font: .9em var(--mono); }
   .project-image img { aspect-ratio: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Layout for a cached copy of the earlier homepage. */
+.hero:has(> .hero-figure) { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 2.25rem; }
+.hero-figure img { display: block; width: 100%; height: auto; }
+.hero-figure figcaption { font-size: .8rem; }
+body:not(:has(.masthead)) .site-header { border-bottom-color: var(--rule); }
+body:not(:has(.masthead)) .brand,
+body:not(:has(.masthead)) nav a,
+body:not(:has(.masthead)) .contact a,
+body:not(:has(.masthead)) .discipline { color: var(--ink); }
+body:not(:has(.masthead)) .brand { display: inline; width: auto; height: auto; border: 0; }
+body:not(:has(.masthead)) .eyeline { color: var(--accent); }
+.section:not(:has(.section-content)) { display: block; }
+.pub.featured:not(:has(.project-image)) { grid-template-columns: minmax(0,1fr); }
+
+@media (max-width: 730px) {
+  .hero:has(> .hero-figure) { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+}

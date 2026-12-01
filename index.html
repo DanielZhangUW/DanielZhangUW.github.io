@@ -6,42 +6,131 @@
   <meta name="description" content="Jinshuo Zhang, astronomy and physics undergraduate at the University of Washington. Research on Rubin Observatory surveys, probabilistic source classification, and small-body dynamics.">
   <meta property="og:title" content="Jinshuo Zhang | Astronomy &amp; Astrophysics">
   <meta property="og:description" content="Research, publications, and CV. Rubin survey science, small bodies, and computational astrophysics.">
-  <meta name="theme-color" content="#080d1b">
+  <meta name="theme-color" content="#ffffff">
   <title>Jinshuo Zhang | Astronomy &amp; Astrophysics</title>
   <link rel="icon" type="image/png" href="assets/monogram.png">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #fff;
+      --ink: #182130;
+      --muted: #465467;
+      --accent: #234b75;
+      --line: #dce2e9;
+      --wash: #f4f7fa;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.65 var(--sans); }
+    h1,h2,h3,h4,p,figure,dl,dd { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(960px, calc(100% - 3rem)); margin-inline: auto; }
+    .skip { position: absolute; top: 0; left: 1rem; z-index: 1; padding: .5rem .8rem; background: white; transform: translateY(-120%); }
+    .skip:focus { transform: none; }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 65px; display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 650; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem clamp(.75rem, 3vw, 1.7rem); }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    nav a:hover { text-decoration: underline; }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 285px); align-items: center; gap: clamp(1.25rem, 5vw, 4rem); padding-block: clamp(2.3rem, 7vw, 4.7rem); }
+    h1 { font: 400 clamp(2.85rem, 6vw, 4.55rem)/1.03 var(--serif); letter-spacing: -.055em; }
+    .affiliation { margin-top: .63rem; color: var(--accent); font-size: 1.06rem; font-weight: 650; }
+    .lede { max-width: 49ch; margin-top: 1rem; color: var(--muted); font-size: 1.06rem; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.2rem; margin-top: 1.15rem; font-size: .94rem; }
+    .button { display: inline-flex; align-items: center; gap: .3rem; min-height: 40px; padding: .3rem .75rem; border: 1px solid #b7c7d8; border-radius: 4px; color: var(--accent); text-decoration: none; font-size: .89rem; font-weight: 650; white-space: nowrap; }
+    .button:hover { background: var(--wash); }
+    .button span { font-weight: 500; }
+    .observatory-image img { display: block; width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; }
+    .observatory-image figcaption { margin-top: .42rem; color: var(--muted); font-size: .76rem; line-height: 1.48; }
+    .observatory-image a { font-weight: 600; }
+
+    .section { border-top: 1px solid var(--line); scroll-margin-top: 1.15rem; padding-block: clamp(1.85rem, 4vw, 3.2rem); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .55rem 1rem; margin-bottom: 1.35rem; }
+    h2 { font: 400 clamp(1.8rem, 4.5vw, 2.65rem)/1.12 var(--serif); letter-spacing: -.035em; }
+    .group-title { margin: 1.22rem 0 .55rem; color: var(--accent); font-size: .92rem; font-weight: 700; }
+    .group-title:first-child { margin-top: 0; }
+    .pub-list { border-top: 1px solid var(--line); }
+    .pub { display: flex; align-items: center; justify-content: space-between; gap: .7rem 1rem; padding: .83rem 0; border-bottom: 1px solid var(--line); }
+    .pub > div { min-width: 0; }
+    .pub.featured { align-items: flex-start; padding: 1.1rem clamp(.95rem, 3vw, 1.35rem); background: var(--wash); border-left: 3px solid #436b99; scroll-margin-top: 1rem; }
+    .meta { color: var(--accent); font-size: .875rem; line-height: 1.45; }
+    .pub h4 { margin: .22rem 0 .3rem; font-size: 1.06rem; line-height: 1.44; font-weight: 650; }
+    .pub.featured h4 { max-width: 64ch; font: 400 clamp(1.3rem, 2.7vw, 1.65rem)/1.28 var(--serif); }
+    .byline,.submission { color: var(--muted); font-size: .9rem; }
+    .pub-summary { max-width: 68ch; margin-top: .6rem; }
+    .submission { margin-top: .42rem; }
+    .project-link { display: inline-block; margin-top: .46rem; font-size: .9rem; font-weight: 650; }
+    .paper-link { flex: 0 0 auto; padding: .22rem .26rem; font-size: .88rem; font-weight: 650; }
+
+    .projects,.cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .1rem clamp(1.1rem, 4vw, 2.5rem); }
+    .projects article,.cv-grid article { border-top: 1px solid var(--line); padding: .95rem 0 1.22rem; }
+    .projects h3,.cv-grid h3 { margin: .26rem 0 .54rem; font-size: 1.1rem; line-height: 1.4; }
+    .mentor { margin: -.24rem 0 .5rem; color: var(--muted); font-size: .89rem; font-weight: 550; }
+    .projects article p:last-child,.cv-grid p,.cv-grid li,.cv-grid dd { color: var(--muted); }
+    .cv-grid article p + p { margin-top: .55rem; }
+    .cv-grid ul { margin: .25rem 0 .8rem; padding-left: 1.1rem; }
+    .cv-grid li + li,.skills div + div { margin-top: .35rem; }
+    .skills dt { font-weight: 650; }
+    #star-galaxy-research { scroll-margin-top: 1rem; }
+    code { font: .9em ui-monospace, monospace; }
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-layout { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; padding-block: 1.3rem; color: var(--muted); font-size: .88rem; }
+
+    @media (max-width: 725px) {
+      .hero { grid-template-columns: minmax(0,1fr) minmax(0, 210px); gap: 1.25rem; }
+      .affiliation { font-size: .98rem; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav { min-height: 58px; flex-wrap: wrap; }
+      .brand,nav a { font-size: .88rem; }
+      nav { gap: .7rem; }
+      .hero,.projects,.cv-grid { grid-template-columns: minmax(0,1fr); }
+      .hero { gap: 1.45rem; }
+      .observatory-image { max-width: 265px; }
+      .lede { font-size: 1rem; }
+      .pub { gap: .5rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="masthead" id="top">
-  <img class="masthead-image" src="assets/rubin-virgo.webp" width="1700" height="895" alt="" fetchpriority="high">
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="Jinshuo Zhang home">JZ</a>
+      <a class="brand" href="#top">Jinshuo Zhang</a>
       <nav aria-label="Main navigation">
-        <a href="#publications">Publications</a><a href="#research">Research</a><a href="#cv">CV</a>
+        <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#cv">CV</a>
       </nav>
     </div>
   </header>
+
+  <main id="main">
     <section class="wrap hero" aria-labelledby="name">
       <div class="intro">
-        <p class="eyeline">University of Washington · Seattle</p>
         <h1 id="name">Jinshuo Zhang</h1>
-        <p class="discipline">Astronomy &amp; Astrophysics</p>
+        <p class="affiliation">Astronomy &amp; Physics · University of Washington</p>
         <p class="lede">I study how we identify faint sources in Rubin Observatory catalogs and what large sky surveys can tell us about active comets and the dynamics of small bodies.</p>
-        <div class="actions">
-          <a class="button primary" href="assets/Jinshuo-Zhang-CV.pdf">View CV <span>PDF</span></a>
-          <a class="button secondary" href="#publications">Publications</a>
-        </div>
         <div class="contact">
-          <a href="mailto:jinshuoz@uw.edu">jinshuoz@uw.edu</a>
+          <a class="button" href="assets/Jinshuo-Zhang-CV.pdf?v=20261130">CV <span>(PDF)</span></a>
+          <a href="mailto:jinshuoz@uw.edu">Email</a>
           <a href="https://scholar.google.com/citations?user=CUf4IjYAAAAJ&amp;hl=en">Google Scholar</a>
         </div>
       </div>
+      <figure class="observatory-image">
+        <img src="assets/rubin-virgo.webp" width="1700" height="895" alt="Galaxies in the Virgo Cluster observed by the Vera C. Rubin Observatory">
+        <figcaption><a href="https://rubinobservatory.org/gallery/collections/first-look-gallery/mlis3sriah6pn6nfr5ecp46h3i">Virgo Cluster · Rubin First Look</a><br>RubinObs / NOIRLab / SLAC / NSF / DOE / AURA</figcaption>
+      </figure>
     </section>
-    <p class="wrap hero-credit"><a href="https://rubinobservatory.org/gallery/collections/first-look-gallery/mlis3sriah6pn6nfr5ecp46h3i">Virgo Cluster · Rubin First Look</a><span>RubinObs / NOIRLab / SLAC / NSF / DOE / AURA</span></p>
-  </div>
-  <main id="main">
+
     <section class="wrap section" id="publications" aria-labelledby="pub-heading">
       <div class="section-head"><h2 id="pub-heading">Publications</h2></div>
       <div class="section-content">
@@ -56,10 +145,6 @@
             <p class="submission">Planned submission to <cite>The Astronomical Journal</cite> after internal Rubin review.</p>
             <a class="project-link" href="#star-galaxy-research">Research details</a>
           </div>
-          <figure class="project-image">
-            <img src="assets/hst-cosmos.webp" width="900" height="900" alt="Hubble mosaic of the COSMOS survey field" loading="lazy">
-            <figcaption><a href="https://esahubble.org/images/heic0701g/">The Hubble COSMOS field</a><span>NASA, ESA &amp; A. Koekemoer (STScI)</span></figcaption>
-          </figure>
           <!-- When public, add the official arXiv URL and update the status. -->
         </article>
         <article class="pub">
@@ -143,7 +228,7 @@
     </section>
 
     <section class="wrap section" id="cv" aria-labelledby="cv-heading">
-      <div class="section-head"><h2 id="cv-heading">Curriculum vitae</h2><a class="button secondary" href="assets/Jinshuo-Zhang-CV.pdf">View CV <span>PDF</span></a></div>
+      <div class="section-head"><h2 id="cv-heading">Curriculum vitae</h2><a class="button" href="assets/Jinshuo-Zhang-CV.pdf?v=20261130">Download CV <span>(PDF)</span></a></div>
       <div class="section-content cv-grid">
         <article>
           <h3>Education</h3>
