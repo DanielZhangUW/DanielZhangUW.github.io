@@ -6,22 +6,24 @@
   <meta name="description" content="Jinshuo Zhang, astronomy and physics undergraduate at the University of Washington. Research on Rubin Observatory surveys, probabilistic source classification, and small-body dynamics.">
   <meta property="og:title" content="Jinshuo Zhang | Astronomy &amp; Astrophysics">
   <meta property="og:description" content="Research, publications, and CV. Rubin survey science, small bodies, and computational astrophysics.">
-  <meta name="theme-color" content="#f6f7f9">
+  <meta name="theme-color" content="#080d1b">
   <title>Jinshuo Zhang | Astronomy &amp; Astrophysics</title>
+  <link rel="icon" type="image/png" href="assets/monogram.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="masthead" id="top">
+  <img class="masthead-image" src="assets/rubin-virgo.webp" width="1700" height="895" alt="" fetchpriority="high">
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#top">Jinshuo Zhang</a>
+      <a class="brand" href="#top" aria-label="Jinshuo Zhang home">JZ</a>
       <nav aria-label="Main navigation">
         <a href="#publications">Publications</a><a href="#research">Research</a><a href="#cv">CV</a>
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="wrap hero" id="top" aria-labelledby="name">
+    <section class="wrap hero" aria-labelledby="name">
       <div class="intro">
         <p class="eyeline">University of Washington · Seattle</p>
         <h1 id="name">Jinshuo Zhang</h1>
@@ -36,12 +38,10 @@
           <a href="https://scholar.google.com/citations?user=CUf4IjYAAAAJ&amp;hl=en">Google Scholar</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img src="assets/rubin-virgo.webp" width="1700" height="895" fetchpriority="high" alt="A dense field of stars and galaxies in the Virgo Cluster observed by the Vera C. Rubin Observatory">
-        <figcaption><a href="https://rubinobservatory.org/gallery/collections/first-look-gallery/mlis3sriah6pn6nfr5ecp46h3i">The Cosmic Treasure Chest</a><span>RubinObs / NOIRLab / SLAC / NSF / DOE / AURA</span></figcaption>
-      </figure>
     </section>
-
+    <p class="wrap hero-credit"><a href="https://rubinobservatory.org/gallery/collections/first-look-gallery/mlis3sriah6pn6nfr5ecp46h3i">Virgo Cluster · Rubin First Look</a><span>RubinObs / NOIRLab / SLAC / NSF / DOE / AURA</span></p>
+  </div>
+  <main id="main">
     <section class="wrap section" id="publications" aria-labelledby="pub-heading">
       <div class="section-head"><h2 id="pub-heading">Publications</h2></div>
       <div class="section-content">
@@ -50,11 +50,17 @@
         <article class="pub featured" id="rubin-classification">
           <div>
             <p class="meta">First author · Manuscript · 2026</p>
-            <h4>Improved Probabilistic Star-Galaxy Separation Method for Rubin LSST Catalogs</h4>
+            <h4>New and Improved Probabilistic Star-Galaxy Separation Method for Rubin LSST Catalogs</h4>
             <p class="byline"><strong>Jinshuo Zhang</strong>, Željko Ivezić, et al.</p>
-            <p class="pub-summary">Probabilistic source classification in Rubin Data Preview 2, evaluated against HST reference labels in COSMOS.</p>
+            <p class="pub-summary">I estimate how likely a faint Rubin source is to be unresolved and test the resulting classifications against Hubble reference labels in COSMOS.</p>
+            <p class="submission">Planned submission to <cite>The Astronomical Journal</cite> after internal Rubin review.</p>
+            <a class="project-link" href="#star-galaxy-research">Research details</a>
           </div>
-          <!-- Once public, add the verified arXiv abstract URL here and update the status above. -->
+          <figure class="project-image">
+            <img src="assets/hst-cosmos.webp" width="900" height="900" alt="Hubble mosaic of the COSMOS survey field" loading="lazy">
+            <figcaption><a href="https://esahubble.org/images/heic0701g/">The Hubble COSMOS field</a><span>NASA, ESA &amp; A. Koekemoer (STScI)</span></figcaption>
+          </figure>
+          <!-- When public, add the official arXiv URL and update the status. -->
         </article>
         <article class="pub">
           <div>
@@ -97,7 +103,7 @@
     <section class="wrap section" id="research" aria-labelledby="research-heading">
       <div class="section-head"><h2 id="research-heading">Research experience</h2></div>
       <div class="section-content projects">
-        <article>
+        <article id="star-galaxy-research">
           <p class="meta">University of Washington · 2026–present</p>
           <h3>Probabilistic star–galaxy separation</h3>
           <p class="mentor">Mentor: Željko Ivezić</p>
